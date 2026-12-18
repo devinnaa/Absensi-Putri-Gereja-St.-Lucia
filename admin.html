@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Verifikasi Admin - Putri Gereja St. Lucia</title>
+    </head>
+
+    <body>
+        <header class="header">
+            <img src="LOGO St. Lucia.png" alt="Logo St. Lucia">
+            <h1> Putri Gereja St. Lucia </h1>
+            <img src="LOGO St. Kristoforus.png" alt="Logo St. Kristoforus">
+        </header>
+
+        <main id="halaman-admin">
+            <section class="adminbox" id="box-kunci-admin">
+                <h2>Akses Admin</h2>
+
+                <form id="form-kunci-admin">
+                    <input type="email" id="emailadmin" placeholder="Email admin" autocomplete="username" required>
+                    <input type="password" id="kodeadmin" placeholder="Password admin" autocomplete="current-password" required>
+                    <button type="submit" id="btn-masuk-admin">Masuk Admin</button>
+                </form>
+
+                <p id="pesankunciadmin"></p>
+                <div class="aksi-halaman">
+                    <a href="index.html" class="btn-navigasi">Ke Halaman Login</a>
+                    <a href="leaderboard.html" class="btn-navigasi">Lihat Leaderboard</a>
+                </div>
+            </section>
+
+            <section class="adminbox" id="panel-verifikasi-admin" style="display: none;">
+                <h2>Verifikasi Absensi Anggota</h2>
+                <p>Pilih kategori poin, lalu setujui laporan yang berstatus <strong>pending</strong> agar poinnya masuk ke leaderboard.</p>
+
+                <div id="daftar-pending-admin"></div>
+
+                <h3 style="margin-top: 22px;">Riwayat Keputusan Admin</h3>
+                <div id="daftar-riwayat-admin"></div>
+
+                <div class="aksi-halaman">
+                    <a href="anggota.html" class="btn-navigasi">Ke Form Anggota</a>
+                    <a href="leaderboard.html" class="btn-navigasi">Lihat Leaderboard</a>
+                    <button type="button" id="btn-keluar-admin">Keluar Admin</button>
+                </div>
+            </section>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

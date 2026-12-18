@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Absen Anggota - Putri Gereja St. Lucia</title>
+    </head>
+
+    <body>
+        <header class="header">
+            <img src="LOGO St. Lucia.png" alt="Logo St. Lucia">
+            <h1> Putri Gereja St. Lucia </h1>
+            <img src="LOGO St. Kristoforus.png" alt="Logo St. Kristoforus">
+        </header>
+
+        <main>
+            <section class="formbox">
+                <h2 id="sapaananggota">Halo Anggota!</h2>
+                <p>Silakan isi untuk absensi setelah bertugas yaa</p>
+
+                <form id="formabsen">
+                    <label for="tanggalabsen">Tanggal Tugas</label>
+                    <input type="date" id="tanggalabsen" required>
+
+                    <label>Lokasi Gereja</label>
+                    <div id="grup-lokasi">
+                        <button type="button" class="btn-lokasi" data-lokasi="Gereja St. Kristoforus">Gereja St. Kristoforus</button>
+                        <button type="button" class="btn-lokasi" data-lokasi="Gereja St. Polikaspus">Gereja St. Polikaspus</button>
+                    </div>
+                    <input type="hidden" id="lokasiabsen" required>
+
+                    <label for="jamabsen">Jam Tugas</label>
+                    <select id="jamabsen" required>
+                        <option value="">-- Pilih lokasi gereja dulu --</option>
+                    </select>
+
+                    <label for="catatanabsen">Keterangan</label>
+                    <select id="catatanabsen" required>
+                        <option value="">-- Pilih keterangan --</option>
+                        <option value="Sesuai">Sesuai</option>
+                        <option value="Tukeran">Tukeran</option>
+                        <option value="Gantiin">Gantiin</option>
+                        <option value="Diluar jadwal">Diluar jadwal</option>
+                        <option value="Tidak bertugas">Tidak bertugas</option>
+                    </select>
+
+                    <button type="submit" id="btnkirimabsen">Kirim Absensi</button>
+                </form>
+
+                <p id="pesanstatus"></p>
+
+                <div class="aksi-halaman">
+                    <a href="leaderboard.html" class="btn-navigasi">Lihat Leaderboard</a>
+                    <button type="button" id="btnkeluar">Keluar</button>
+                </div>
+            </section>
+
+            <section class="riwayatbox">
+                <h3>Riwayat Absensi Kamu</h3>
+                <div id="daftarriwayat"></div>
+            </section>
+
+            <div class="footer-admin">
+                <a href="admin.html" class="link-gembok-admin" title="Akses Admin" aria-label="Akses Admin">🔒</a>
+            </div>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
