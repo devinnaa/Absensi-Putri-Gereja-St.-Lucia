@@ -1,6 +1,4 @@
-// ===== KONEKSI SUPABASE =====
-// Kunci "publishable" ini memang boleh ada di kode website (dilindungi aturan RLS di database).
-// JANGAN PERNAH menaruh kunci "secret" / "service_role" di sini.
+
 const SUPABASE_URL = "https://ucaoodhxjgctnnauoiaa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ChEMHTqsM4789_7TuuFIFA_sAf60Zn3";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -240,9 +238,9 @@ if ($("form-kunci-admin")) {
             .order("created_at");
 
         if (e1) {
-            $("daftar-pending-admin").innerHTML = "<p>Gagal memuat antrean. Muat ulang halaman.</p>";
+            $("daftar-pending-admin").innerHTML = "<p>coba reload</p>";
         } else if (pending.length === 0) {
-            $("daftar-pending-admin").innerHTML = "<p>Tidak ada absensi berstatus pending saat ini.</p>";
+            $("daftar-pending-admin").innerHTML = "<p>Puji Tuhan lagi gaada</p>";
         } else {
             $("daftar-pending-admin").innerHTML = pending.map((item) => `
                 <div class="item-riwayat item-admin">
