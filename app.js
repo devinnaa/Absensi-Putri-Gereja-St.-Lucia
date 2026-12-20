@@ -1,4 +1,6 @@
-
+// ===== KONEKSI SUPABASE =====
+// Kunci "publishable" ini memang boleh ada di kode website (dilindungi aturan RLS di database).
+// JANGAN PERNAH menaruh kunci "secret" / "service_role" di sini.
 const SUPABASE_URL = "https://ucaoodhxjgctnnauoiaa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ChEMHTqsM4789_7TuuFIFA_sAf60Zn3";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -45,27 +47,36 @@ async function ambilSemua(buatQuery) {
 }
 
 // ===== 1. LOGIN ANGGOTA (index.html) =====
-// ===== 1. LOGIN ANGGOTA (index.html) =====
+// Daftar nama TIDAK ditampilkan. Nama dicocokkan ke database hanya saat tombol Masuk ditekan.
 if ($("loginform")) {
-    let anggota = [];
-
-    ambilAnggota()
-        .then((data) => {
-            anggota = data;
-        })
-        .catch(() => alert("Gagal memuat daftar anggota. Cek koneksi internet lalu muat ulang halaman."));
-
-    $("loginform").addEventListener("submit", function (event) {
+    $("loginform").addEventListener("submit", async function (event) {
         event.preventDefault();
-        const diketik = $("nama").value.trim().toLowerCase();
-        const cocok = anggota.find((a) => a.nama.trim().toLowerCase() === diketik);
 
-        if (!cocok) {
-            alert("Nama belum terdaftar di daftar anggota, cek kembali yaa");
+        const diketik = $("nama").value.trim().replace(/\s+/g, " ");
+        const tombol = event.target.querySelector("button[type=submit]");
+        tombol.disabled = true;
+
+        // ilike tanpa tanda % = cocokkan nama persis, tidak peduli huruf besar/kecil
+        const pola = diketik.replace(/[\\%_]/g, "\\$&");
+        const { data, error } = await db
+            .from("members")
+            .select("id, nama")
+            .eq("aktif", true)
+            .ilike("nama", pola)
+            .limit(1);
+
+        tombol.disabled = false;
+
+        if (error) {
+            alert("yaah gagal terhubung, coba cek koneksi internetnyaa baru coba lagi yaa!");
             return;
         }
-        simpan("anggotaId", cocok.id);
-        simpan("anggotaNama", cocok.nama);
+        if (data.length === 0) {
+            alert("Nama belum terdaftar di daftar anggota, coba cek lagi. pastikan NAMA LENGKAP yaa!");
+            return;
+        }
+        simpan("anggotaId", data[0].id);
+        simpan("anggotaNama", data[0].nama);
         window.location.href = "anggota.html";
     });
 }
@@ -111,11 +122,11 @@ if ($("formabsen")) {
                 .order("created_at", { ascending: false });
 
             if (error) {
-                kotak.innerHTML = "<p>Riwayat gagal dimuat. Muat ulang halaman.</p>";
+                kotak.innerHTML = "<p>Riwayat gagal, coba reload.</p>";
                 return;
             }
             if (data.length === 0) {
-                kotak.innerHTML = "<p>Belum ada laporan absensi yang dikirim.</p>";
+                kotak.innerHTML = "<p>Belum ada absensi yang dikirim :(</p>";
                 return;
             }
             kotak.innerHTML = data.map((item) => `
@@ -123,7 +134,7 @@ if ($("formabsen")) {
                     <p><strong>${esc(item.tanggal)}</strong> — ${esc(item.jam)}</p>
                     <p>Lokasi: ${esc(item.lokasi)}</p>
                     <p>Keterangan: ${esc(item.keterangan)}</p>
-                    <p>Status: <strong>${esc(item.status)}</strong>${item.status === "disetujui" ? ` | Poin: <strong>${teksPoin(item.poin ?? 0)} pts</strong>` : ""}</p>
+                    <p>Status: <strong>${esc(item.status)}</strong>${item.status === "disetujui" ? ` | Poin: <strong>${teksPoin(item.poin ?? 0)} poin</strong>` : ""}</p>
                 </div>`).join("");
         }
         muatRiwayat();
@@ -132,7 +143,7 @@ if ($("formabsen")) {
             event.preventDefault();
 
             if (!$("lokasiabsen").value) {
-                alert("Silakan pilih lokasi gereja terlebih dahulu.");
+                alert("Pilih lokasi gereja dulu yaa!");
                 return;
             }
 
@@ -161,7 +172,7 @@ if ($("formabsen")) {
             $("jamabsen").innerHTML = '<option value="">-- Pilih lokasi gereja dulu --</option>';
             tombolLokasi.forEach((b) => b.classList.remove("aktif"));
             isiTanggalHariIni();
-            $("pesanstatus").textContent = "Absensi terkirim dan menunggu verifikasi admin (pending).";
+            $("pesanstatus").textContent = "okeeyy noted! tunggu verifikasi pengurus yaa (pending).";
             muatRiwayat();
         });
     }
@@ -173,7 +184,7 @@ if ($("daftarleaderboard")) {
 
     async function tampilkanLeaderboard() {
         const kotak = $("daftarleaderboard");
-        kotak.innerHTML = "<p>Memuat...</p>";
+        kotak.innerHTML = "<p>Tungguu...</p>";
 
         try {
             const [anggota, kiriman] = await Promise.all([
@@ -205,7 +216,7 @@ if ($("daftarleaderboard")) {
                     <span class="skor-poin">${o.poin} pts</span>
                 </div>`).join("");
         } catch (e) {
-            kotak.innerHTML = "<p>Leaderboard gagal dimuat. Muat ulang halaman.</p>";
+            kotak.innerHTML = "<p>Leaderboard gagal loading, coba reload</p>";
         }
     }
     tampilkanLeaderboard();
@@ -238,9 +249,9 @@ if ($("form-kunci-admin")) {
             .order("created_at");
 
         if (e1) {
-            $("daftar-pending-admin").innerHTML = "<p>coba reload</p>";
+            $("daftar-pending-admin").innerHTML = "<p>bentar ya</p>";
         } else if (pending.length === 0) {
-            $("daftar-pending-admin").innerHTML = "<p>Puji Tuhan lagi gaada</p>";
+            $("daftar-pending-admin").innerHTML = "<p>Puji Tuhan kosong</p>";
         } else {
             $("daftar-pending-admin").innerHTML = pending.map((item) => `
                 <div class="item-riwayat item-admin">
@@ -268,7 +279,7 @@ if ($("form-kunci-admin")) {
             .limit(100);
 
         $("daftar-riwayat-admin").innerHTML = !selesai || selesai.length === 0
-            ? "<p>Belum ada laporan yang diproses admin.</p>"
+            ? "<p>Belum ada laporan yang diproses pengurus</p>"
             : selesai.map((item) => `
                 <div class="item-riwayat">
                     <p><strong>${esc(item.members?.nama)}</strong> — ${esc(item.tanggal)} (${esc(item.jam)})</p>
@@ -308,12 +319,12 @@ if ($("form-kunci-admin")) {
             password: $("kodeadmin").value
         });
         if (error) {
-            $("pesankunciadmin").textContent = "Email atau password salah.";
+            $("pesankunciadmin").textContent = "hmmm";
             return;
         }
         if (!(await adalahAdmin())) {
             await db.auth.signOut();
-            $("pesankunciadmin").textContent = "Akun ini bukan admin.";
+            $("pesankunciadmin").textContent = "hmmm";
             return;
         }
         $("pesankunciadmin").textContent = "";
@@ -325,6 +336,29 @@ if ($("form-kunci-admin")) {
         await db.auth.signOut();
         $("panel-verifikasi-admin").style.display = "none";
         $("box-kunci-admin").style.display = "block";
+    });
+
+    $("btn-reset-leaderboard").addEventListener("click", async function () {
+        const pesan = $("pesan-reset-admin");
+        const sandi = $("password-reset-leaderboard").value;
+
+        if (!sandi) {
+            pesan.textContent = "hayo";
+            return;
+        }
+        if (!confirm("Yakin? semua absen & poin bakal kereset PERMANEN & gabisa dibalikin loh ya")) return;
+
+        const { error } = await db.rpc("reset_leaderboard", { kata_sandi: sandi });
+        $("password-reset-leaderboard").value = "";
+
+        if (error) {
+            pesan.textContent = /salah/i.test(error.message)
+                ? "hmmm"
+                : "bentar";
+            return;
+        }
+        pesan.textContent = "donee";
+        await muatPanel();
     });
 
     adalahAdmin().then((ya) => { if (ya) bukaPanel(); });
