@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style.css">
-        <title>Verifikasi Admin - Putri Gereja St. Lucia</title>
+        <title>Verifikasi Pengurus</title>
     </head>
 
     <body>
@@ -16,12 +16,12 @@
 
         <main id="halaman-admin">
             <section class="adminbox" id="box-kunci-admin">
-                <h2>Akses Pengurus</h2>
+                <h2>Akses Admin</h2>
 
                 <form id="form-kunci-admin">
-                    <input type="email" id="emailadmin" autocomplete="username" required>
-                    <input type="password" id="kodeadmin"  autocomplete="current-password" required>
-                    <button type="submit" id="btn-masuk-admin">Masuk</button>
+                    <input type="email" id="emailadmin" aria-label="Email admin" autocomplete="username" required>
+                    <input type="password" id="kodeadmin" aria-label="Password admin" autocomplete="current-password" required>
+                    <button type="submit" id="btn-masuk-admin">Masuk Admin</button>
                 </form>
 
                 <p id="pesankunciadmin"></p>
@@ -33,12 +33,20 @@
 
             <section class="adminbox" id="panel-verifikasi-admin" style="display: none;">
                 <h2>Verifikasi Absensi Anggota</h2>
-                <p>acc gak ya</p>
 
                 <div id="daftar-pending-admin"></div>
 
-                <h3 style="margin-top: 22px;">Riwayat Admin</h3>
+                <h3 style="margin-top: 22px;">Riwayat Keputusan Admin</h3>
                 <div id="daftar-riwayat-admin"></div>
+
+                <div class="reset-box">
+                    <h3>Reset Leaderboard</h3>
+                    <div class="kontrol-reset">
+                        <input type="password" id="password-reset-leaderboard" aria-label="Password reset leaderboard" autocomplete="off">
+                        <button type="button" id="btn-reset-leaderboard" class="btn-tolak">Reset Leaderboard</button>
+                    </div>
+                    <p id="pesan-reset-admin"></p>
+                </div>
 
                 <div class="aksi-halaman">
                     <a href="anggota.html" class="btn-navigasi">Ke Form Anggota</a>
