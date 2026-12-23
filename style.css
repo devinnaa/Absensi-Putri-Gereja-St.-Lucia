@@ -2,6 +2,20 @@
     box-sizing: border-box;
 }
 
+:root {
+    --pink-soft: #FEE5EB;
+    --lavender-mist: #EADEF2;
+    --lilac-panel: #DCCBED;
+    --rose-blush: #FBB7D0;
+    --berry-pop: #EC67B0;
+    --plum-accent: #9A78C2;
+    --plum-dark: #5E427A;
+    --berry-dark: #8B2B5A;
+    --ink-main: #2A1E36;
+    --ink-muted: #5A4A6B;
+    --surface-white: #FFFFFF;
+}
+
 @font-face {
     font-family: 'big1';
     src: url(Super\ Bopstar.ttf);
@@ -19,9 +33,10 @@
 
 body {
     margin: 0;
-    background-color: pink;
+    background: linear-gradient(180deg, var(--pink-soft) 0%, var(--lavender-mist) 100%);
+    min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-    color: #1f1f1f;
+    color: var(--ink-main);
 }
 
 /* Header */
@@ -30,23 +45,24 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background-color: rgb(237, 167, 251);
+    background: linear-gradient(90deg, var(--lilac-panel) 0%, var(--rose-blush) 100%);
     width: 100%;
     padding: 12px 18px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-bottom: 1px solid rgba(154, 120, 194, 0.35);
+    box-shadow: 0 4px 14px rgba(94, 66, 122, 0.12);
 }
 
 .header h1 {
     margin: 0;
-    font-size: 32px;
-    color: black;
+    font-size: 20px;
+    color: var(--ink-main);
     text-align: center;
     line-height: 1.2;
     font-family: big1;
 }
 
 .header img {
-    height: 90px;
+    height: 95px;
     width: auto;
     object-fit: contain;
     flex-shrink: 0;
@@ -58,13 +74,14 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: rgb(219, 112, 212);
+    background-color: var(--plum-accent);
+    border: 1px solid rgba(255, 255, 255, 0.55);
     max-width: 440px;
     width: calc(100% - 32px);
     margin: 40px auto;
     padding: 24px 20px;
-    border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(94, 66, 122, 0.18);
     text-align: center;
 }
 
@@ -72,13 +89,13 @@ body {
     margin: 0 0 6px;
     font-size: 20px;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color: #1a1a1a;
+    color: var(--surface-white);
 }
 
 .loginbox p {
     margin: 0 0 16px;
     font-size: 14px;
-    color: #222;
+    color: var(--pink-soft);
 }
 
 #loginform {
@@ -91,18 +108,30 @@ body {
 #nama {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 8px;
+    border: 1px solid rgba(94, 66, 122, 0.35);
+    border-radius: 10px;
     font-size: 15px;
-    background-color: #fff;
+    background-color: var(--surface-white);
+    color: var(--ink-main);
+}
+
+#nama:focus,
+#tanggalabsen:focus,
+#jamabsen:focus,
+#catatanabsen:focus,
+#kodeadmin:focus,
+.input-poin-admin:focus,
+#password-reset-leaderboard:focus {
+    outline: 2px solid var(--plum-dark);
+    outline-offset: 1px;
 }
 
 .loginbox button {
     padding: 10px 16px;
     border: none;
-    border-radius: 8px;
-    background-color: rgb(0, 0, 0);
-    color: white;
+    border-radius: 10px;
+    background-color: var(--plum-dark);
+    color: var(--surface-white);
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
@@ -110,7 +139,7 @@ body {
 }
 
 .loginbox button:hover {
-    background-color: rgb(64, 59, 63);
+    background-color: var(--berry-dark);
 }
 
 /* Area Utama */
@@ -127,10 +156,11 @@ main {
 .riwayatbox,
 .leaderboardbox,
 .adminbox {
-    background-color: palevioletred;
+    background: linear-gradient(160deg, var(--rose-blush) 0%, var(--lilac-panel) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
     padding: 24px 20px;
-    border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(94, 66, 122, 0.14);
 }
 
 .formbox h2,
@@ -138,7 +168,7 @@ main {
 .adminbox h2,
 .adminbox h3 {
     margin: 0 0 6px;
-    color: #1a1a1a;
+    color: var(--ink-main);
 }
 
 .formbox h2,
@@ -156,7 +186,7 @@ main {
 .adminbox > p {
     margin: 0 0 18px;
     font-size: 14px;
-    color: #222;
+    color: var(--ink-muted);
 }
 
 #formabsen,
@@ -171,7 +201,7 @@ main {
     font-size: 14px;
     font-weight: bold;
     margin-top: 4px;
-    color: #1a1a1a;
+    color: var(--ink-main);
 }
 
 #tanggalabsen,
@@ -180,11 +210,11 @@ main {
 #kodeadmin {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 8px;
+    border: 1px solid rgba(94, 66, 122, 0.28);
+    border-radius: 10px;
     font-size: 14px;
-    background-color: #fff;
-    color: #1a1a1a;
+    background-color: var(--surface-white);
+    color: var(--ink-main);
 }
 
 /* Tombol Pilihan Lokasi Gereja */
@@ -197,24 +227,25 @@ main {
 
 .btn-lokasi {
     padding: 11px 12px;
-    border: 2px solid rgba(0, 0, 0, 0.2);
-    border-radius: 8px;
-    background-color: #ffe4ec;
-    color: #1a1a1a;
+    border: 2px solid rgba(154, 120, 194, 0.45);
+    border-radius: 10px;
+    background-color: var(--pink-soft);
+    color: var(--ink-main);
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn-lokasi:hover {
-    background-color: #fff;
+    background-color: var(--lavender-mist);
 }
 
 .btn-lokasi.aktif {
-    background-color: #fff;
-    border-color: #1a1a1a;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+    background-color: var(--surface-white);
+    border-color: var(--plum-dark);
+    color: var(--plum-dark);
+    box-shadow: 0 0 0 3px rgba(154, 120, 194, 0.35);
 }
 
 /* Tombol Kirim, Navigasi & Keluar */
@@ -222,9 +253,9 @@ main {
     margin-top: 10px;
     padding: 12px 16px;
     border: none;
-    border-radius: 8px;
-    background-color: #1f1f1f;
-    color: #fff;
+    border-radius: 10px;
+    background-color: var(--plum-dark);
+    color: var(--surface-white);
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
@@ -232,7 +263,7 @@ main {
 }
 
 #btnkirimabsen:hover {
-    background-color: #3a3a3a;
+    background-color: var(--berry-dark);
 }
 
 #pesanstatus {
@@ -240,7 +271,7 @@ main {
     margin: 12px 0 6px;
     font-size: 14px;
     font-weight: bold;
-    color: #1a1a1a;
+    color: var(--plum-dark);
 }
 
 .aksi-halaman {
@@ -254,9 +285,9 @@ main {
 .btn-navigasi {
     display: inline-block;
     padding: 9px 14px;
-    border-radius: 8px;
-    background-color: darkcyan;
-    color: #fff;
+    border-radius: 10px;
+    background-color: var(--plum-accent);
+    color: var(--surface-white);
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
@@ -264,33 +295,33 @@ main {
 }
 
 .btn-navigasi:hover {
-    background-color: #006666;
+    background-color: var(--plum-dark);
 }
 
 #btnkeluar,
 #btn-keluar-admin {
     padding: 9px 14px;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 8px;
-    background-color: grey;
-    color: #fff;
+    border: 1px solid rgba(94, 66, 122, 0.3);
+    border-radius: 10px;
+    background-color: var(--lavender-mist);
+    color: var(--ink-main);
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #btnkeluar:hover,
 #btn-keluar-admin:hover {
-    background-color: white;
-    color: #1a1a1a;
+    background-color: var(--surface-white);
+    color: var(--plum-dark);
 }
 
 /* Riwayat Absensi & Admin */
 .riwayatbox h3 {
     margin: 0 0 14px;
     font-size: 18px;
-    color: #1a1a1a;
+    color: var(--ink-main);
 }
 
 #daftarriwayat,
@@ -302,10 +333,10 @@ main {
 }
 
 .item-riwayat {
-    background-color: rgba(255, 255, 255, 0.9);
-    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
     padding: 12px 14px;
-    border-left: 5px solid darkcyan;
+    border-left: 5px solid var(--plum-accent);
 }
 
 .item-riwayat p {
@@ -318,7 +349,7 @@ main {
 .btn-tolak {
     padding: 9px 14px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
@@ -326,18 +357,22 @@ main {
 
 #btn-masuk-admin,
 .btn-acc {
-    background-color: darkcyan;
-    color: #fff;
+    background-color: var(--berry-pop);
+    color: var(--surface-white);
 }
 
+#btn-masuk-admin:hover,
+.btn-acc:hover {
+    background-color: var(--berry-dark);
+}
 
 .btn-tolak {
-    background-color: #8b2635;
-    color: #fff;
+    background-color: var(--berry-dark);
+    color: var(--surface-white);
 }
 
 .btn-tolak:hover {
-    background-color: #6e1d29;
+    background-color: #651c40;
 }
 
 .kontrol-acc {
@@ -351,32 +386,33 @@ main {
 .input-poin-admin {
     width: 84px;
     padding: 7px 10px;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 8px;
+    border: 1px solid rgba(94, 66, 122, 0.35);
+    border-radius: 10px;
     font-size: 14px;
-    background-color: #fff;
+    background-color: var(--surface-white);
+    color: var(--ink-main);
 }
 
 #pesankunciadmin {
     margin-top: 10px;
     font-size: 14px;
     font-weight: bold;
-    color: #6e1d29;
+    color: var(--berry-dark);
 }
 
 /* Reset Leaderboard di Admin */
 .reset-box {
     margin-top: 20px;
     padding: 14px;
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.85);
-    border-left: 5px solid #8b2635;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.88);
+    border-left: 5px solid var(--berry-dark);
 }
 
 .reset-box p {
     margin: 6px 0 10px;
     font-size: 13px;
-    color: #222;
+    color: var(--ink-muted);
 }
 
 .kontrol-reset {
@@ -390,17 +426,18 @@ main {
     flex: 1;
     min-width: 190px;
     padding: 9px 12px;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 8px;
+    border: 1px solid rgba(94, 66, 122, 0.35);
+    border-radius: 10px;
     font-size: 14px;
-    background-color: #fff;
+    background-color: var(--surface-white);
+    color: var(--ink-main);
 }
 
 #pesan-reset-admin {
     margin-top: 8px;
     font-size: 13px;
     font-weight: bold;
-    color: #1a1a1a;
+    color: var(--ink-main);
 }
 
 /* Leaderboard */
@@ -415,26 +452,27 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background-color: rgba(255, 255, 255, 0.92);
-    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(154, 120, 194, 0.25);
+    border-radius: 12px;
     padding: 10px 14px;
 }
 
 .item-leaderboard.item-saya {
-    background-color: #fff6fa;
-    border: 2px solid darkcyan;
-    border-left: 6px solid darkcyan;
+    background-color: var(--lavender-mist);
+    border: 2px solid var(--plum-dark);
+    border-left: 6px solid var(--berry-pop);
 }
 
 .item-leaderboard.item-saya .skor-poin {
-    background-color: darkcyan;
-    color: #fff;
+    background-color: var(--plum-dark);
+    color: var(--surface-white);
 }
 
 .peringkat-no {
     font-weight: bold;
     font-size: 16px;
-    color: darkcyan;
+    color: var(--plum-dark);
     min-width: 34px;
 }
 
@@ -445,17 +483,17 @@ main {
 }
 
 .info-anggota small {
-    color: #444;
+    color: var(--ink-muted);
     font-size: 12px;
 }
 
 .skor-poin {
     font-weight: bold;
     font-size: 15px;
-    background-color: #ffe4ec;
+    background-color: var(--pink-soft);
     padding: 6px 10px;
-    border-radius: 8px;
-    color: #1a1a1a;
+    border-radius: 10px;
+    color: var(--plum-dark);
 }
 
 /* Ikon Gembok Admin di Paling Bawah */
@@ -472,15 +510,17 @@ main {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.22);
-    color: #fff;
+    background-color: var(--surface-white);
+    border: 1px solid rgba(154, 120, 194, 0.45);
+    color: var(--plum-dark);
     text-decoration: none;
     font-size: 18px;
+    box-shadow: 0 4px 10px rgba(94, 66, 122, 0.14);
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .link-gembok-admin:hover {
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: var(--lavender-mist);
     transform: translateY(-1px);
 }
 
